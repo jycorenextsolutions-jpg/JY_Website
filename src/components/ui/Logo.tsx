@@ -1,25 +1,46 @@
-type LogoProps = { tone?: "light" | "dark"; className?: string };
+import Image from "next/image";
 
-/** Wordmark with "JY" outside an offset square frame, echoing the reference logo. */
-export function Logo({ tone = "light", className = "" }: LogoProps) {
+type LogoProps = {
+  /** "light" = white text for dark backgrounds, "dark" = navy text for light backgrounds. */
+  tone?: "light" | "dark";
+  /** Show the "Strong foundation · Next-level solutions" tagline under the wordmark. */
+  showTagline?: boolean;
+  className?: string;
+};
+
+/** JYCoreNext brand lockup: icon mark + wordmark (+ optional tagline). */
+export function Logo({ tone = "light", showTagline = false, className = "" }: LogoProps) {
   const isLight = tone === "light";
-  const word = `font-heading text-lg font-semibold tracking-wide sm:text-xl ${isLight ? "text-white" : "text-navy"}`;
+  const suffix = isLight ? "-light" : "";
+
   return (
-    <span className={`inline-flex items-start leading-none ${className}`}>
-      <span className={`${word} pt-2`}>JY</span>
-      <span className="relative ml-1 flex flex-col py-2 pr-3 pl-1.5">
-        <span
-          aria-hidden
-          className={`absolute inset-0 border-2 ${isLight ? "border-sky/90" : "border-ocean"}`}
+    <span className={`inline-flex items-center gap-2.5 sm:gap-3 ${className}`}>
+      <Image
+        src={`/brand/mark${suffix}.png`}
+        alt=""
+        width={282}
+        height={285}
+        priority
+        className="h-9 w-auto sm:h-11"
+      />
+      <span className="flex flex-col items-start">
+        <Image
+          src={`/brand/wordmark${suffix}.png`}
+          alt="JYCoreNext"
+          width={848}
+          height={113}
+          priority
+          className="h-5 w-auto sm:h-6"
         />
-        <span className={`relative ${word}`}>
-          CORE<span className={isLight ? "text-sky" : "text-ocean"}>NEXT</span>
-        </span>
-        <span
-          className={`relative mt-1 text-[0.55rem] font-semibold tracking-[0.42em] ${isLight ? "text-white/80" : "text-muted"}`}
-        >
-          SOLUTIONS
-        </span>
+        {showTagline && (
+          <span
+            className={`mt-1.5 text-[0.5rem] font-medium tracking-[0.18em] whitespace-nowrap uppercase sm:text-[0.55rem] ${
+              isLight ? "text-white/80" : "text-navy/80"
+            }`}
+          >
+            Strong foundation · Next-level solutions
+          </span>
+        )}
       </span>
     </span>
   );

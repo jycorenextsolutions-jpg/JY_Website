@@ -24,7 +24,7 @@ export function Footer() {
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 pt-16 pb-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.4fr_0.8fr_1.2fr_1fr]">
         <div>
           <a href="#home" aria-label={`${siteConfig.name} home`}>
-            <Logo tone="dark" />
+            <Logo tone="dark" showTagline />
           </a>
           <p className="mt-5 max-w-xs text-sm leading-7 text-muted">{siteConfig.description}</p>
           {siteConfig.social.length > 0 && (
