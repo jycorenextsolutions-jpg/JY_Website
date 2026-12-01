@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sky: #39b5d8;
+  --color-sky-soft: #e4f5fa;
+  --color-ocean: #1686b0;
+  --color-ocean-deep: #0f6a8d;
+  --color-navy: #071629;
+  --color-navy-800: #0c2240;
+  --color-mist: #f6fafc;
+  --color-ink: #101827;
+  --color-muted: #64748b;
+}
+
+/* inline: resolve the next/font variables where they're used, not at :root */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Diagonal hatch used behind text blocks (matches the reference's striped panels) */
+.bg-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(57 181 216 / 0.09) 0 1px,
+    transparent 1px 9px
+  );
+}
