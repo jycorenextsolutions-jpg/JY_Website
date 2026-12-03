@@ -1,8 +1,8 @@
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { getPublicEmail } from "@/lib/site";
+import { getPublicEmail, siteConfig } from "@/lib/site";
 import { ContactBanner } from "./ContactBanner";
 
 export function Contact() {
@@ -20,19 +20,35 @@ export function Contact() {
               Tell us about your idea, project or business requirement. Share as much detail as you
               can — goals, timelines and any existing systems — and our team will get back to you.
             </p>
-            {email && (
-              <div className="mt-8 flex items-center gap-4">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-sky-soft text-ocean ring-2 ring-sky">
-                  <Mail className="size-5" aria-hidden />
-                </span>
-                <div>
-                  <p className="font-heading text-sm font-semibold text-ink">Email Us</p>
-                  <a href={`mailto:${email}`} className="break-all text-muted hover:text-ocean">
-                    {email}
-                  </a>
-                </div>
+            <div className="mt-8 flex items-center gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-sky-soft text-ocean ring-2 ring-sky">
+                <Mail className="size-5" aria-hidden />
+              </span>
+              <div>
+                <p className="font-heading text-sm font-semibold text-ink">Email Us</p>
+                <a href={`mailto:${email}`} className="break-all text-muted hover:text-ocean">
+                  {email}
+                </a>
               </div>
-            )}
+            </div>
+            <div className="mt-6 flex items-center gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-sky-soft text-ocean ring-2 ring-sky">
+                <Phone className="size-5" aria-hidden />
+              </span>
+              <div>
+                <p className="font-heading text-sm font-semibold text-ink">Call Us</p>
+                <p className="text-muted">
+                  {siteConfig.phones.map((phone, i) => (
+                    <span key={phone.tel}>
+                      {i > 0 && " / "}
+                      <a href={`tel:${phone.tel}`} className="hover:text-ocean">
+                        {phone.display}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </div>
           </div>
           <ContactForm />
         </Container>

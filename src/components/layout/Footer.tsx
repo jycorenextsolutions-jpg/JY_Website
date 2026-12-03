@@ -1,4 +1,4 @@
-import { ChevronsRight, Mail } from "lucide-react";
+import { ChevronsRight, Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { getPublicEmail, siteConfig } from "@/lib/site";
 import { services } from "@/lib/services";
@@ -73,19 +73,30 @@ export function Footer() {
 
         <FooterColumn title="Contact Us">
           <ul className="space-y-4">
-            {email && (
-              <li className="flex items-start gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ocean text-white">
-                  <Mail className="size-4" aria-hidden />
-                </span>
-                <span className="text-sm">
-                  <span className="block font-semibold text-ink">Email Us:</span>
-                  <a href={`mailto:${email}`} className="break-all text-muted hover:text-ocean">
-                    {email}
+            <li className="flex items-start gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ocean text-white">
+                <Mail className="size-4" aria-hidden />
+              </span>
+              <span className="text-sm">
+                <span className="block font-semibold text-ink">Email Us:</span>
+                <a href={`mailto:${email}`} className="break-all text-muted hover:text-ocean">
+                  {email}
+                </a>
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ocean text-white">
+                <Phone className="size-4" aria-hidden />
+              </span>
+              <span className="text-sm">
+                <span className="block font-semibold text-ink">Call Us:</span>
+                {siteConfig.phones.map((phone) => (
+                  <a key={phone.tel} href={`tel:${phone.tel}`} className="block text-muted hover:text-ocean">
+                    {phone.display}
                   </a>
-                </span>
-              </li>
-            )}
+                ))}
+              </span>
+            </li>
             <li>
               <a href="#contact-form" className={linkClass}>
                 <ChevronsRight className="mt-0.5 size-3.5 shrink-0 text-ocean" aria-hidden />

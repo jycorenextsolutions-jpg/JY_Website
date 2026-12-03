@@ -90,10 +90,9 @@ CONTACT_EMAIL=you@example.com
 
 # Sender address (see "Email Setup" below)
 RESEND_FROM_EMAIL=JYCoreNextSolutions <onboarding@resend.dev>
-
-# Company email shown publicly in the footer
-COMPANY_EMAIL=JYCoreNextSolutions@gmail.com
 ```
+
+The email and phone numbers shown on the site are set in `src/lib/site.ts`.
 
 > ⚠️ Never commit `.env.local`. It is already listed in `.gitignore`.
 
@@ -177,7 +176,7 @@ The easiest option is **[Vercel](https://vercel.com)**:
 
 1. Push the project to GitHub.
 2. Import the repository on Vercel.
-3. Under **Settings → Environment Variables**, add `RESEND_API_KEY`, `CONTACT_EMAIL`, `RESEND_FROM_EMAIL` and `COMPANY_EMAIL`.
+3. Under **Settings → Environment Variables**, add `RESEND_API_KEY`, `CONTACT_EMAIL` and `RESEND_FROM_EMAIL`.
 4. Deploy.
 
 Any host that supports Next.js (Netlify, Render, a VPS with `npm run build && npm run start`) will also work.

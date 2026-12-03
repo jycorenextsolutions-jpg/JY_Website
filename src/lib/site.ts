@@ -16,14 +16,20 @@ export const siteConfig = {
    * Social links are only rendered when this list is non-empty.
    */
   social: [] as SocialLink[],
+  email: "jycorenextsolutions@gmail.com",
+  /** Phone numbers shown in the contact section/footer. `tel` is the dialable form. */
+  phones: [
+    { display: "7025710586", tel: "+917025710586" },
+    { display: "6238459608", tel: "+916238459608" },
+  ],
 };
 
 /**
- * Public email shown in the footer/contact section. Read on the server only.
- * Falls back to the inbox that receives contact-form messages.
+ * Public email shown in the footer/contact section.
+ * Contact-form messages are still delivered to CONTACT_EMAIL.
  */
-export function getPublicEmail(): string | undefined {
-  return process.env.COMPANY_EMAIL || process.env.CONTACT_EMAIL || undefined;
+export function getPublicEmail(): string {
+  return siteConfig.email;
 }
 
 export const images = {
