@@ -1,60 +1,55 @@
-import { ChevronsRight, Mail, Phone } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
+import { SocialLinks } from "@/components/ui/SocialIcons";
 import { getPublicEmail, siteConfig } from "@/lib/site";
 import { services } from "@/lib/services";
 
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="font-heading text-lg font-semibold text-ink">{title}</h3>
-      <span aria-hidden className="mt-2 mb-5 block h-0.5 w-8 bg-ocean" />
+      <h3 className="mb-5 font-mono text-[0.75rem] tracking-[0.14em] text-muted uppercase">{title}</h3>
       {children}
     </div>
   );
 }
 
-const linkClass = "inline-flex items-start gap-1 text-sm text-muted transition-colors hover:text-ocean";
+const linkClass = "text-sm text-soft transition-colors hover:text-sky";
 
 export function Footer() {
   const email = getPublicEmail();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-mist">
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 pt-16 pb-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.4fr_0.8fr_1.2fr_1fr]">
+    <footer className="border-t border-line bg-navy">
+      <div className="mx-auto grid w-full max-w-[1280px] gap-x-8 gap-y-12 px-5 pt-16 pb-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.35fr_0.65fr_1fr_1.4fr]">
         <div>
-          <a href="#home" aria-label={`${siteConfig.name} home`}>
-            <Logo tone="dark" showTagline />
-          </a>
+          <Link href="/#home" aria-label={`${siteConfig.name} home`}>
+            <Logo showTagline />
+          </Link>
+          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-sky/50 px-3.5 py-1.5 text-sm font-medium text-mist">
+            <BadgeCheck className="size-4 text-sky" aria-hidden />
+            MSME Registered
+            <span className="text-muted">· Udyam</span>
+          </p>
           <p className="mt-5 max-w-xs text-sm leading-7 text-muted">{siteConfig.description}</p>
-          {siteConfig.social.length > 0 && (
-            <ul className="mt-5 flex flex-wrap gap-3">
-              {siteConfig.social.map((s) => (
-                <li key={s.href}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full border border-ocean px-3 py-1 text-xs font-medium text-ocean hover:bg-ocean hover:text-white"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <SocialLinks className="mt-5" />
         </div>
 
         <FooterColumn title="Quick Links">
           <ul className="space-y-3">
             {siteConfig.nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className={linkClass}>
-                  <ChevronsRight className="mt-0.5 size-3.5 shrink-0 text-ocean" aria-hidden />
+                <Link href={`/${item.href}`} className={linkClass}>
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
+            <li>
+              <Link href="/privacy" className={linkClass}>
+                Privacy Policy
+              </Link>
+            </li>
           </ul>
         </FooterColumn>
 
@@ -62,58 +57,53 @@ export function Footer() {
           <ul className="space-y-3">
             {services.map((s) => (
               <li key={s.title}>
-                <a href="#services" className={linkClass}>
-                  <ChevronsRight className="mt-0.5 size-3.5 shrink-0 text-ocean" aria-hidden />
+                <Link href="/#services" className={linkClass}>
                   {s.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </FooterColumn>
 
         <FooterColumn title="Contact Us">
-          <ul className="space-y-4">
+          <ul className="space-y-4 text-sm">
             <li className="flex items-start gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ocean text-white">
-                <Mail className="size-4" aria-hidden />
-              </span>
-              <span className="text-sm">
-                <span className="block font-semibold text-ink">Email Us:</span>
-                <a href={`mailto:${email}`} className="break-all text-muted hover:text-ocean">
-                  {email}
-                </a>
-              </span>
+              <Mail className="mt-0.5 size-4 shrink-0 text-sky" aria-hidden />
+              <a href={`mailto:${email}`} className={`[overflow-wrap:anywhere] ${linkClass}`}>
+                {email}
+              </a>
             </li>
             <li className="flex items-start gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ocean text-white">
-                <Phone className="size-4" aria-hidden />
-              </span>
-              <span className="text-sm">
-                <span className="block font-semibold text-ink">Call Us:</span>
-                {siteConfig.phones.map((phone) => (
-                  <a key={phone.tel} href={`tel:${phone.tel}`} className="block text-muted hover:text-ocean">
-                    {phone.display}
-                  </a>
+              <Phone className="mt-0.5 size-4 shrink-0 text-sky" aria-hidden />
+              <span>
+                {siteConfig.phones.map((phone, i) => (
+                  <span key={phone.tel}>
+                    {i > 0 && <span className="text-muted"> / </span>}
+                    <a href={`tel:${phone.tel}`} className={linkClass}>
+                      {phone.display}
+                    </a>
+                  </span>
                 ))}
               </span>
             </li>
             <li>
-              <a href="#contact-form" className={linkClass}>
-                <ChevronsRight className="mt-0.5 size-3.5 shrink-0 text-ocean" aria-hidden />
+              <Link href="/#contact-form" className="inline-flex items-center gap-1.5 font-medium text-sky hover:text-[#73D3F7]">
                 Send us a message
-              </a>
+                <ArrowRight className="size-3.5" aria-hidden />
+              </Link>
             </li>
           </ul>
         </FooterColumn>
       </div>
 
-      <div className="mx-auto w-full max-w-6xl px-5 pb-8 sm:px-8">
-        <div className="flex items-center gap-4 text-center text-sm text-muted">
-          <span aria-hidden className="h-px flex-1 bg-slate-300" />
+      <div className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-muted sm:px-8">
           <p>
             Copyright © {year} {siteConfig.name}. All rights reserved.
           </p>
-          <span aria-hidden className="h-px flex-1 bg-slate-300" />
+          <Link href="/privacy" className="transition-colors hover:text-sky">
+            Privacy Policy
+          </Link>
         </div>
       </div>
     </footer>

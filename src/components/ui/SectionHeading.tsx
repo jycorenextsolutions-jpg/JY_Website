@@ -9,37 +9,36 @@ type SectionHeadingProps = {
   className?: string;
 };
 
-/** Small sky-blue label with rule(s), then a bold + light two-weight heading. */
+/** Mono "// label" eyebrow, then a Space Grotesk heading with the second part in blue. */
 export function SectionHeading({
   label,
   strong,
   light,
   subtitle,
   align = "left",
-  tone = "onLight",
+  tone = "onDark",
   as: Tag = "h2",
   className = "",
 }: SectionHeadingProps) {
   const centered = align === "center";
-  const onDark = tone === "onDark";
+  const onLight = tone === "onLight";
   return (
     <div className={`${centered ? "text-center" : ""} ${className}`}>
       <p
-        className={`flex items-center gap-3 font-heading text-sm font-semibold tracking-wide uppercase ${onDark ? "text-sky" : "text-ocean"} ${centered ? "justify-center" : ""}`}
+        className={`font-mono text-[0.8rem] tracking-[0.14em] uppercase ${onLight ? "text-[#4A5373]" : "text-muted"}`}
       >
-        {centered && <span aria-hidden className="h-px w-12 bg-current sm:w-24" />}
+        {"// "}
         {label}
-        <span aria-hidden className="h-px w-12 bg-current sm:w-24" />
       </p>
       <Tag
-        className={`mt-2 font-heading text-3xl leading-tight font-extrabold tracking-tight uppercase sm:text-4xl lg:text-[2.6rem] ${onDark ? "text-white" : "text-ink"}`}
+        className={`mt-5 font-heading text-4xl leading-[1.05] font-medium tracking-[-0.035em] break-words sm:text-5xl lg:text-[3.75rem] ${
+          onLight ? "text-navy" : "text-mist"
+        }`}
       >
         {strong}
-        {light && <span className="font-light"> {light}</span>}
+        {light && <span className={onLight ? "text-ocean-deep" : "text-sky"}> {light}</span>}
       </Tag>
-      {subtitle && (
-        <p className={`mt-3 ${onDark ? "text-white/75" : "text-muted"}`}>{subtitle}</p>
-      )}
+      {subtitle && <p className={`mt-4 ${onLight ? "text-[#4A5373]" : "text-muted"}`}>{subtitle}</p>}
     </div>
   );
 }

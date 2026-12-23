@@ -101,7 +101,7 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       noValidate
       aria-busy={submitting}
-      className="relative rounded-xl border-t-4 border-sky bg-white p-6 shadow-xl shadow-navy/5 sm:p-10"
+      className="relative rounded-[20px] border border-line bg-navy-800 p-6 sm:p-10"
     >
       <div className="grid gap-6 sm:grid-cols-2">
         {contactFields.map((field) => {
@@ -117,17 +117,17 @@ export function ContactForm() {
             disabled: submitting,
             "aria-invalid": error ? true : undefined,
             "aria-describedby": error ? errorId : undefined,
-            className: `w-full rounded-lg border bg-mist px-4 py-3 text-ink placeholder:text-slate-400 outline-none transition focus:bg-white focus:ring-4 disabled:opacity-60 ${
+            className: `w-full rounded-xl border bg-navy px-4 py-3 text-mist placeholder:text-dim outline-none transition focus:ring-4 disabled:opacity-60 ${
               error
-                ? "border-red-400 focus:border-red-500 focus:ring-red-100"
-                : "border-slate-200 focus:border-sky focus:ring-sky/20"
+                ? "border-bad focus:border-bad focus:ring-bad/20"
+                : "border-field focus:border-sky focus:ring-sky/20"
             }`,
           };
           const wide = field === "subject" || field === "message";
           return (
             <div key={field} className={wide ? "sm:col-span-2" : undefined}>
-              <label htmlFor={id} className="mb-2 block font-heading text-sm font-medium text-ink">
-                {meta.label} <span className="text-ocean">*</span>
+              <label htmlFor={id} className="mb-2 block text-sm font-medium text-soft">
+                {meta.label} <span className="text-sky">*</span>
               </label>
               {field === "message" ? (
                 <textarea
@@ -144,7 +144,7 @@ export function ContactForm() {
                   onChange={(e) => handleChange(field, e.target.value)}
                 />
               )}
-              <p id={errorId} role={error ? "alert" : undefined} className="mt-1.5 min-h-5 text-sm text-red-600">
+              <p id={errorId} role={error ? "alert" : undefined} className="mt-1.5 min-h-5 text-sm text-bad">
                 {error}
               </p>
             </div>
@@ -169,13 +169,13 @@ export function ContactForm() {
       <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div aria-live="polite" className="min-h-6 text-sm sm:order-2 sm:max-w-sm">
           {status.kind === "success" && (
-            <p className="flex items-start gap-2 text-emerald-700">
+            <p className="flex items-start gap-2 text-ok">
               <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
               {status.message}
             </p>
           )}
           {status.kind === "error" && (
-            <p className="flex items-start gap-2 text-red-600">
+            <p className="flex items-start gap-2 text-bad">
               <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
               {status.message}
             </p>
@@ -184,10 +184,10 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-3 rounded-full bg-ocean py-3 pr-3 pl-7 font-heading font-medium text-white shadow-lg shadow-ocean/25 transition-colors hover:bg-ocean-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky disabled:cursor-not-allowed disabled:opacity-70 sm:order-1"
+          className="inline-flex items-center justify-center gap-3 rounded-full bg-sky py-2.5 pr-2.5 pl-7 font-semibold text-navy transition-colors hover:bg-[#73D3F7] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sky disabled:cursor-not-allowed disabled:opacity-70 sm:order-1"
         >
           {submitting ? "Sending…" : "Send Message"}
-          <span className="grid size-8 place-items-center rounded-full bg-ocean-deep">
+          <span className="grid size-9 place-items-center rounded-full bg-navy text-sky">
             {submitting ? (
               <LoaderCircle className="size-4 animate-spin" aria-hidden />
             ) : (

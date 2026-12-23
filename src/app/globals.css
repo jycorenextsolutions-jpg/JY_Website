@@ -1,45 +1,175 @@
 @import "tailwindcss";
 
+/*
+ * JYCoreNext blue theme — every colour contains the digits 3 and 7.
+ * Old token names (sky, ocean, navy, mist, ink, muted) are kept so nothing else breaks.
+ */
 @theme {
-  --color-sky: #39b5d8;
-  --color-sky-soft: #e4f5fa;
-  --color-ocean: #1686b0;
-  --color-ocean-deep: #0f6a8d;
-  --color-navy: #071629;
-  --color-navy-800: #0c2240;
-  --color-mist: #f6fafc;
-  --color-ink: #101827;
-  --color-muted: #64748b;
+  --color-navy: #0d1e37; /* page background, logo navy */
+  --color-navy-800: #13273f; /* cards */
+  --color-line: #23374f; /* borders */
+  --color-field: #2e3f57; /* input / outline-button borders */
+  --color-sky: #37aefb; /* accent */
+  --color-sky-soft: #13273f;
+  --color-ocean: #37aefb;
+  --color-ocean-deep: #2573e3;
+  --color-mist: #f3f5f7; /* main text on dark */
+  --color-ink: #f3f5f7;
+  --color-soft: #c3ccd7; /* light text */
+  --color-muted: #97a3b7; /* quiet text */
+  --color-dim: #7c8a93;
+  --color-ok: #37d37a;
+  --color-bad: #f37373;
 }
 
 /* inline: resolve the next/font variables where they're used, not at :root */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 7rem;
+}
+
+body {
+  background: var(--color-navy);
+  color: var(--color-mist);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgb(55 174 251 / 0.35);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 3px;
+}
+
+/* ---------- Hero logo animation (10 s loop: calm 0–3 s, services 3–7 s, calm 7–10 s) ---------- */
+.hero-mv {
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+}
+
+@keyframes jy-arm1 {
+  0%, 30%, 70%, 100% { transform: translate(0, 0); }
+  15%, 85% { transform: translate(-9.5px, -8.9px); }
+  34%, 46%, 54%, 66% { transform: translate(-5.8px, -5.5px); }
+  50% { transform: translate(-2.2px, -2.1px); }
+}
+@keyframes jy-arm2 {
+  0%, 30%, 70%, 100% { transform: translate(0, 0); }
+  15%, 85% { transform: translate(12.4px, -3.8px); }
+  34%, 46%, 54%, 66% { transform: translate(7.7px, -2.3px); }
+  50% { transform: translate(2.9px, -0.9px); }
+}
+@keyframes jy-arm3 {
+  0%, 30%, 70%, 100% { transform: translate(0, 0); }
+  15%, 85% { transform: translate(-3px, 12.7px); }
+  34%, 46%, 54%, 66% { transform: translate(-1.8px, 7.8px); }
+  50% { transform: translate(-0.7px, 2.9px); }
+}
+@keyframes jy-core {
+  0%, 30%, 70%, 100% { transform: scale(1); }
+  15%, 85% { transform: scale(1.06); }
+  31.5%, 51.5% { transform: scale(1.16); }
+  35%, 48%, 55%, 67% { transform: scale(1); }
+}
+@keyframes jy-launch {
+  0%, 29.9% { transform: scale(0.55); opacity: 0; }
+  30% { transform: scale(0.55); opacity: 0.7; }
+  38% { transform: scale(2.8); opacity: 0; }
+  49.9% { transform: scale(0.55); opacity: 0; }
+  50% { transform: scale(0.55); opacity: 0.7; }
+  58%, 100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes jy-calm {
+  0% { transform: scale(0.55); opacity: 0.5; }
+  28% { transform: scale(3.2); opacity: 0; }
+  69.9% { transform: scale(0.55); opacity: 0; }
+  70% { transform: scale(0.55); opacity: 0.5; }
+  98%, 100% { transform: scale(3.2); opacity: 0; }
+}
+
+/* Service badges fly out of the core: wave 1 (30–49 %), wave 2 (50–69 %) */
+@keyframes jy-svc0 {
+  0%, 30% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  34%, 46% { left: 52%; top: 13.9%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  49%, 100% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+}
+@keyframes jy-svc1 {
+  0%, 30.8% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  34.8%, 46% { left: 69.3%; top: 69.2%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  49%, 100% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+}
+@keyframes jy-svc2 {
+  0%, 31.6% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  35.6%, 46% { left: 11.9%; top: 56.2%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  49%, 100% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+}
+@keyframes jy-svc3 {
+  0%, 50% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  54%, 66% { left: 52%; top: 13.9%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  69%, 100% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+}
+@keyframes jy-svc4 {
+  0%, 50.8% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  54.8%, 66% { left: 69.3%; top: 69.2%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  69%, 100% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+}
+@keyframes jy-svc5 {
+  0%, 51.6% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  55.6%, 66% { left: 11.9%; top: 56.2%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  69%, 100% { left: 44.4%; top: 46.4%; opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .hero-mv {
+    animation: none !important;
+  }
 }
 
-body {
-  background: #ffffff;
-  color: var(--color-ink);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+/* Privacy policy body text */
+.prose-policy h2 {
+  margin: 2.5rem 0 0.9rem;
+  font-family: var(--font-space-grotesk), ui-sans-serif, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-mist);
 }
-
-/* Diagonal hatch used behind text blocks (matches the reference's striped panels) */
-.bg-hatch {
-  background-image: repeating-linear-gradient(
-    135deg,
-    rgb(57 181 216 / 0.09) 0 1px,
-    transparent 1px 9px
-  );
+.prose-policy p,
+.prose-policy li {
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+.prose-policy p {
+  margin: 0 0 0.9rem;
+}
+.prose-policy ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+.prose-policy li {
+  margin: 0 0 0.5rem;
+}
+.prose-policy li::marker {
+  color: var(--color-sky);
+}
+.prose-policy strong {
+  color: var(--color-mist);
+  font-weight: 600;
 }

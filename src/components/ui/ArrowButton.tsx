@@ -1,18 +1,26 @@
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-type ArrowButtonProps = { href: string; children: React.ReactNode; className?: string };
+type ArrowButtonProps = {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  /** "solid" = blue pill, "outline" = bordered pill. */
+  variant?: "solid" | "outline";
+};
 
-/** Pill CTA with a trailing chevron disc, as used throughout the reference. */
-export function ArrowButton({ href, children, className = "" }: ArrowButtonProps) {
+/** Pill CTA with a trailing arrow. */
+export function ArrowButton({ href, children, className = "", variant = "solid" }: ArrowButtonProps) {
+  const look =
+    variant === "solid"
+      ? "bg-sky font-semibold text-navy hover:bg-[#73D3F7]"
+      : "border border-field font-medium text-mist hover:border-sky hover:text-sky";
   return (
     <a
       href={href}
-      className={`group inline-flex items-center gap-4 rounded-full bg-ocean py-1.5 pl-6 pr-1.5 font-heading text-[0.95rem] font-medium text-white shadow-lg shadow-ocean/25 transition-colors hover:bg-ocean-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky ${className}`}
+      className={`group inline-flex items-center gap-2.5 rounded-full px-7 py-4 text-[0.95rem] transition-colors ${look} ${className}`}
     >
       {children}
-      <span className="grid size-9 place-items-center rounded-full bg-ocean-deep transition-transform group-hover:translate-x-0.5 group-hover:bg-sky">
-        <ChevronRight className="size-4" aria-hidden />
-      </span>
+      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
     </a>
   );
 }
